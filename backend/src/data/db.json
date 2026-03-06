@@ -1,0 +1,737 @@
+{
+  "users": [
+    {
+      "id": "ea69f9db-f6d0-4391-9f9e-63e991b755fc",
+      "username": "admin",
+      "name": "Store Admin",
+      "email": "admin@mobilestore.com",
+      "passwordHash": "$2a$10$xVF8i69TXYvfCoaNqtHgHePudBelL4sc.lsC1NnA9Zq6exz8BNNdW",
+      "phone": "9800000001",
+      "address": "Kathmandu",
+      "role": "admin",
+      "createdAt": "2026-03-06T05:35:52.440Z"
+    },
+    {
+      "id": "fd4cad52-69d4-42d3-a302-c43a0d9036fc",
+      "name": "Debug User",
+      "email": "fixed+20260306114634@test.com",
+      "passwordHash": "$2a$10$ML4hiTbM9364yxdx1N1W.eKdgFbh6mN217v7rf6w7Guu2IlLdnGL6",
+      "phone": "9800000000",
+      "address": "Kathmandu",
+      "role": "user",
+      "createdAt": "2026-03-06T06:01:34.423Z"
+    },
+    {
+      "id": "ea4af6b2-45e1-4b76-8240-92a27f5c38c2",
+      "name": "Prasoon kc",
+      "email": "prgc_csit2080@lict.edu.np",
+      "passwordHash": "$2a$10$Z3FgmqVNJa52I.zLGjmV6.mT7KqGzZoXcVik/ZZVsIXT3GPvlmCJ.",
+      "phone": "9762241346",
+      "address": "Devchuli-13",
+      "role": "user",
+      "createdAt": "2026-03-06T06:02:16.700Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "6c196cb5-bf01-489c-b367-2e906c4d2a8f",
+      "name": "Samsung galaxy s26 ultra",
+      "brand": "MobileStore",
+      "category": "smartphone",
+      "price": 215000,
+      "description": "New relese from samsung",
+      "stock": 0,
+      "image": "https://cdn.shopify.com/s/files/1/0258/7862/6349/files/samsung-galaxy-s26-ultra-privacy-display-feature_jpg.png?v=1772183732",
+      "features": [],
+      "rating": 4,
+      "featured": false,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "N/A",
+        "battery": "N/A",
+        "display": "N/A",
+        "processor": "N/A"
+      },
+      "createdAt": "2026-03-06T05:43:51.658Z",
+      "popularity": 0
+    },
+    {
+      "id": "m1",
+      "category": "smartphone",
+      "brand": "Samsung",
+      "name": "Samsung Galaxy S24",
+      "price": 129999,
+      "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "5G",
+        "AMOLED",
+        "Fast Charging"
+      ],
+      "featured": true,
+      "specifications": {
+        "ram": "12GB",
+        "storage": "256GB",
+        "battery": "4000mAh",
+        "display": "6.2-inch Dynamic AMOLED",
+        "processor": "Snapdragon 8 Gen 3",
+        "model": "Samsung Galaxy S24",
+        "camera": "50MP Main + Ultra Wide"
+      },
+      "description": "Samsung Samsung Galaxy S24 with reliable performance and warranty support.",
+      "stock": 15,
+      "rating": 4.1,
+      "createdAt": "2026-03-06T05:35:38.779Z",
+      "popularity": 80
+    },
+    {
+      "id": "m2",
+      "category": "smartphone",
+      "brand": "Apple",
+      "name": "iPhone 15",
+      "price": 145000,
+      "image": "https://images.unsplash.com/photo-1592286927505-1def25115558?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "5G",
+        "OLED",
+        "Fast Charging"
+      ],
+      "featured": true,
+      "specifications": {
+        "ram": "6GB",
+        "storage": "128GB",
+        "battery": "3349mAh",
+        "display": "6.1-inch Super Retina XDR",
+        "processor": "A16 Bionic",
+        "model": "iPhone 15",
+        "camera": "50MP Main + Ultra Wide"
+      },
+      "description": "Apple iPhone 15 with reliable performance and warranty support.",
+      "stock": 16,
+      "rating": 4.2,
+      "createdAt": "2026-03-05T05:35:38.780Z",
+      "popularity": 79
+    },
+    {
+      "id": "m3",
+      "category": "smartphone",
+      "brand": "Xiaomi",
+      "name": "Xiaomi 14",
+      "price": 95999,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "5G",
+        "AMOLED",
+        "Fast Charging"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "12GB",
+        "storage": "512GB",
+        "battery": "4610mAh",
+        "display": "6.36-inch AMOLED",
+        "processor": "Snapdragon 8 Gen 3",
+        "model": "Xiaomi 14",
+        "camera": "50MP Main + Ultra Wide"
+      },
+      "description": "Xiaomi Xiaomi 14 with reliable performance and warranty support.",
+      "stock": 17,
+      "rating": 4.3,
+      "createdAt": "2026-03-04T05:35:38.780Z",
+      "popularity": 78
+    },
+    {
+      "id": "m4",
+      "category": "smartphone",
+      "brand": "Google",
+      "name": "Google Pixel 8",
+      "price": 102999,
+      "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "5G",
+        "OLED",
+        "Fast Charging"
+      ],
+      "featured": true,
+      "specifications": {
+        "ram": "8GB",
+        "storage": "128GB",
+        "battery": "4575mAh",
+        "display": "6.2-inch OLED",
+        "processor": "Google Tensor G3",
+        "model": "Google Pixel 8",
+        "camera": "50MP Main + Ultra Wide"
+      },
+      "description": "Google Google Pixel 8 with reliable performance and warranty support.",
+      "stock": 18,
+      "rating": 4.4,
+      "createdAt": "2026-03-03T05:35:38.780Z",
+      "popularity": 77
+    },
+    {
+      "id": "m5",
+      "category": "smartphone",
+      "brand": "OnePlus",
+      "name": "OnePlus 12",
+      "price": 114999,
+      "image": "https://images.unsplash.com/photo-1610792515966-1f2a8f5a8d0a?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "5G",
+        "AMOLED",
+        "Fast Charging"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "16GB",
+        "storage": "512GB",
+        "battery": "5400mAh",
+        "display": "6.82-inch AMOLED",
+        "processor": "Snapdragon 8 Gen 3",
+        "model": "OnePlus 12",
+        "camera": "50MP Main + Ultra Wide"
+      },
+      "description": "OnePlus OnePlus 12 with reliable performance and warranty support.",
+      "stock": 19,
+      "rating": 4.5,
+      "createdAt": "2026-03-02T05:35:38.780Z",
+      "popularity": 76
+    },
+    {
+      "id": "m6",
+      "category": "smartphone",
+      "brand": "Nothing",
+      "name": "Nothing Phone (2)",
+      "price": 78999,
+      "image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "5G",
+        "OLED",
+        "Fast Charging"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "12GB",
+        "storage": "256GB",
+        "battery": "4700mAh",
+        "display": "6.7-inch OLED",
+        "processor": "Snapdragon 8+ Gen 1",
+        "model": "Nothing Phone (2)",
+        "camera": "50MP Main + Ultra Wide"
+      },
+      "description": "Nothing Nothing Phone (2) with reliable performance and warranty support.",
+      "stock": 20,
+      "rating": 4.6,
+      "createdAt": "2026-03-01T05:35:38.780Z",
+      "popularity": 75
+    },
+    {
+      "id": "m7",
+      "category": "smartphone",
+      "brand": "Vivo",
+      "name": "Vivo V30 Pro",
+      "price": 64999,
+      "image": "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "5G",
+        "AMOLED",
+        "Fast Charging"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "12GB",
+        "storage": "256GB",
+        "battery": "5000mAh",
+        "display": "6.78-inch AMOLED",
+        "processor": "Dimensity 8200",
+        "model": "Vivo V30 Pro",
+        "camera": "50MP Main + Ultra Wide"
+      },
+      "description": "Vivo Vivo V30 Pro with reliable performance and warranty support.",
+      "stock": 21,
+      "rating": 4.7,
+      "createdAt": "2026-02-28T05:35:38.780Z",
+      "popularity": 74
+    },
+    {
+      "id": "m8",
+      "category": "smartphone",
+      "brand": "Realme",
+      "name": "Realme GT 6",
+      "price": 55999,
+      "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "5G",
+        "AMOLED",
+        "Fast Charging"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "12GB",
+        "storage": "256GB",
+        "battery": "5500mAh",
+        "display": "6.78-inch AMOLED",
+        "processor": "Snapdragon 8s Gen 3",
+        "model": "Realme GT 6",
+        "camera": "50MP Main + Ultra Wide"
+      },
+      "description": "Realme Realme GT 6 with reliable performance and warranty support.",
+      "stock": 22,
+      "rating": 4.8,
+      "createdAt": "2026-02-27T05:35:38.780Z",
+      "popularity": 73
+    },
+    {
+      "id": "a1",
+      "category": "accessory",
+      "brand": "Anker",
+      "name": "Anker 67W Charger",
+      "price": 4999,
+      "image": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "Fast Charging"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "N/A",
+        "battery": "N/A",
+        "display": "N/A",
+        "processor": "N/A",
+        "model": "Anker 67W Charger",
+        "camera": "N/A"
+      },
+      "description": "Anker Anker 67W Charger with reliable performance and warranty support.",
+      "stock": 52,
+      "rating": 4.9,
+      "createdAt": "2026-02-26T05:35:38.780Z",
+      "popularity": 72,
+      "accessoryType": "charger"
+    },
+    {
+      "id": "a2",
+      "category": "accessory",
+      "brand": "Spigen",
+      "name": "Spigen Tough Armor Case",
+      "price": 3499,
+      "image": "https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "Shock Protection"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "N/A",
+        "battery": "N/A",
+        "display": "N/A",
+        "processor": "N/A",
+        "model": "Spigen Tough Armor Case",
+        "camera": "N/A"
+      },
+      "description": "Spigen Spigen Tough Armor Case with reliable performance and warranty support.",
+      "stock": 51,
+      "rating": 4.1,
+      "createdAt": "2026-02-25T05:35:38.780Z",
+      "popularity": 71,
+      "accessoryType": "phone-accessory"
+    },
+    {
+      "id": "a3",
+      "category": "accessory",
+      "brand": "Anker",
+      "name": "Anker 20000mAh Power Bank",
+      "price": 7999,
+      "image": "https://images.unsplash.com/photo-1615526675055-4b0f5a5f0f65?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "Fast Charging",
+        "USB-C PD"
+      ],
+      "featured": true,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "N/A",
+        "battery": "20000mAh",
+        "display": "N/A",
+        "processor": "N/A",
+        "model": "Anker 20000mAh Power Bank",
+        "camera": "N/A"
+      },
+      "description": "Anker Anker 20000mAh Power Bank with reliable performance and warranty support.",
+      "stock": 50,
+      "rating": 4.2,
+      "createdAt": "2026-02-24T05:35:38.780Z",
+      "popularity": 70,
+      "accessoryType": "phone-accessory"
+    },
+    {
+      "id": "a4",
+      "category": "accessory",
+      "brand": "Baseus",
+      "name": "Baseus USB-C Cable 100W",
+      "price": 1499,
+      "image": "https://images.unsplash.com/photo-1587033411391-5d9e51cce126?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "Fast Charging"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "N/A",
+        "battery": "N/A",
+        "display": "N/A",
+        "processor": "N/A",
+        "model": "Baseus USB-C Cable 100W",
+        "camera": "N/A"
+      },
+      "description": "Baseus Baseus USB-C Cable 100W with reliable performance and warranty support.",
+      "stock": 49,
+      "rating": 4.3,
+      "createdAt": "2026-02-23T05:35:38.780Z",
+      "popularity": 69,
+      "accessoryType": "charger"
+    },
+    {
+      "id": "a5",
+      "category": "accessory",
+      "brand": "JBL",
+      "name": "JBL Clip 4 Portable Speaker",
+      "price": 8999,
+      "image": "https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "Bluetooth",
+        "Water Resistant"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "N/A",
+        "battery": "10h",
+        "display": "N/A",
+        "processor": "N/A",
+        "model": "JBL Clip 4 Portable Speaker",
+        "camera": "N/A"
+      },
+      "description": "JBL JBL Clip 4 Portable Speaker with reliable performance and warranty support.",
+      "stock": 48,
+      "rating": 4.4,
+      "createdAt": "2026-02-22T05:35:38.780Z",
+      "popularity": 68,
+      "accessoryType": "phone-accessory"
+    },
+    {
+      "id": "a6",
+      "category": "accessory",
+      "brand": "UGREEN",
+      "name": "UGREEN Wireless Charger Pad",
+      "price": 2999,
+      "image": "https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "Fast Charging",
+        "Wireless Charging"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "N/A",
+        "battery": "N/A",
+        "display": "N/A",
+        "processor": "N/A",
+        "model": "UGREEN Wireless Charger Pad",
+        "camera": "N/A"
+      },
+      "description": "UGREEN UGREEN Wireless Charger Pad with reliable performance and warranty support.",
+      "stock": 47,
+      "rating": 4.5,
+      "createdAt": "2026-02-21T05:35:38.780Z",
+      "popularity": 67,
+      "accessoryType": "charger"
+    },
+    {
+      "id": "w1",
+      "category": "wearable",
+      "brand": "Samsung",
+      "name": "Galaxy Buds 2 Pro",
+      "price": 24999,
+      "image": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "Noise Cancellation"
+      ],
+      "featured": true,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "N/A",
+        "battery": "8h + case",
+        "display": "N/A",
+        "processor": "N/A",
+        "model": "Galaxy Buds 2 Pro",
+        "camera": "N/A"
+      },
+      "description": "Samsung Galaxy Buds 2 Pro with reliable performance and warranty support.",
+      "stock": 19,
+      "rating": 4.6,
+      "createdAt": "2026-02-20T05:35:38.780Z",
+      "popularity": 66
+    },
+    {
+      "id": "w2",
+      "category": "wearable",
+      "brand": "Apple",
+      "name": "Apple Watch Series 9",
+      "price": 68999,
+      "image": "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "Fitness Tracking",
+        "AMOLED"
+      ],
+      "featured": true,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "64GB",
+        "battery": "18h",
+        "display": "Always-On Retina",
+        "processor": "S9 SiP",
+        "model": "Apple Watch Series 9",
+        "camera": "N/A"
+      },
+      "description": "Apple Apple Watch Series 9 with reliable performance and warranty support.",
+      "stock": 20,
+      "rating": 4.7,
+      "createdAt": "2026-02-19T05:35:38.780Z",
+      "popularity": 65
+    },
+    {
+      "id": "w3",
+      "category": "wearable",
+      "brand": "Xiaomi",
+      "name": "Xiaomi Smart Band 8",
+      "price": 6999,
+      "image": "https://images.unsplash.com/photo-1544117519-31a4b719223d?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "Fitness Tracking"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "N/A",
+        "battery": "16 days",
+        "display": "1.62-inch AMOLED",
+        "processor": "N/A",
+        "model": "Xiaomi Smart Band 8",
+        "camera": "N/A"
+      },
+      "description": "Xiaomi Xiaomi Smart Band 8 with reliable performance and warranty support.",
+      "stock": 21,
+      "rating": 4.8,
+      "createdAt": "2026-02-18T05:35:38.780Z",
+      "popularity": 64
+    },
+    {
+      "id": "w4",
+      "category": "wearable",
+      "brand": "Nothing",
+      "name": "CMF Buds Pro",
+      "price": 9999,
+      "image": "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "Noise Cancellation",
+        "Bluetooth"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "N/A",
+        "battery": "39h with case",
+        "display": "N/A",
+        "processor": "N/A",
+        "model": "CMF Buds Pro",
+        "camera": "N/A"
+      },
+      "description": "Nothing CMF Buds Pro with reliable performance and warranty support.",
+      "stock": 22,
+      "rating": 4.9,
+      "createdAt": "2026-02-17T05:35:38.780Z",
+      "popularity": 63
+    },
+    {
+      "id": "w5",
+      "category": "wearable",
+      "brand": "Amazfit",
+      "name": "Amazfit GTR 4",
+      "price": 29999,
+      "image": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "Fitness Tracking",
+        "AMOLED"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "2.3GB",
+        "battery": "14 days",
+        "display": "1.43-inch AMOLED",
+        "processor": "N/A",
+        "model": "Amazfit GTR 4",
+        "camera": "N/A"
+      },
+      "description": "Amazfit Amazfit GTR 4 with reliable performance and warranty support.",
+      "stock": 23,
+      "rating": 4.1,
+      "createdAt": "2026-02-16T05:35:38.780Z",
+      "popularity": 62
+    },
+    {
+      "id": "w6",
+      "category": "wearable",
+      "brand": "Huawei",
+      "name": "Huawei Watch GT 4",
+      "price": 35999,
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+      "features": [
+        "Fitness Tracking",
+        "AMOLED"
+      ],
+      "featured": false,
+      "specifications": {
+        "ram": "N/A",
+        "storage": "32GB",
+        "battery": "14 days",
+        "display": "1.43-inch AMOLED",
+        "processor": "N/A",
+        "model": "Huawei Watch GT 4",
+        "camera": "N/A"
+      },
+      "description": "Huawei Huawei Watch GT 4 with reliable performance and warranty support.",
+      "stock": 24,
+      "rating": 4.2,
+      "createdAt": "2026-02-15T05:35:38.780Z",
+      "popularity": 61
+    }
+  ],
+  "orders": [
+    {
+      "id": "6acaee58-89c5-4ed3-af56-3148577e1e26",
+      "userId": "ea69f9db-f6d0-4391-9f9e-63e991b755fc",
+      "customer": {
+        "name": "Prasoon kc",
+        "phone": "9762241346",
+        "email": "prgc_csit2080@lict.edu.np",
+        "address": "Devchuli-13",
+        "city": "Daldale"
+      },
+      "paymentMethod": "esewa",
+      "items": [
+        {
+          "productId": "m2",
+          "name": "iPhone 15",
+          "unitPrice": 145000,
+          "quantity": 1,
+          "subtotal": 145000
+        }
+      ],
+      "shippingCost": 150,
+      "total": 145150,
+      "status": "pending-payment",
+      "createdAt": "2026-03-06T05:48:10.680Z"
+    },
+    {
+      "id": "f7dab061-7ba0-49f5-b8f0-0a886da25c8c",
+      "userId": "ea69f9db-f6d0-4391-9f9e-63e991b755fc",
+      "customer": {
+        "name": "Prasoon kc",
+        "phone": "9762241346",
+        "email": "prgc_csit2080@lict.edu.np",
+        "address": "Devchuli-13",
+        "city": "Daldale"
+      },
+      "paymentMethod": "cod",
+      "items": [
+        {
+          "productId": "m2",
+          "name": "iPhone 15",
+          "unitPrice": 145000,
+          "quantity": 1,
+          "subtotal": 145000
+        }
+      ],
+      "shippingCost": 150,
+      "total": 145150,
+      "status": "confirmed",
+      "createdAt": "2026-03-06T05:46:45.384Z"
+    }
+  ],
+  "reviews": [],
+  "chats": [
+    {
+      "id": "a8d8dd74-ac37-400d-986b-de0d757dc52e",
+      "sessionId": "copilot-test-session",
+      "userId": null,
+      "customerName": "Chat Test User",
+      "customerEmail": "chat@test.com",
+      "createdAt": "2026-03-06T05:54:26.950Z",
+      "updatedAt": "2026-03-06T05:54:27.052Z",
+      "messages": [
+        {
+          "id": "3f3f1ce6-d198-48f0-a4ce-db4a62f2508d",
+          "sender": "customer",
+          "text": "Hello admin from customer test",
+          "createdAt": "2026-03-06T05:54:26.971Z",
+          "readByAdmin": true
+        },
+        {
+          "id": "48be0cce-1f54-4638-9c5c-1a3665c88a13",
+          "sender": "admin",
+          "text": "Hello customer, we received your message.",
+          "createdAt": "2026-03-06T05:54:27.052Z",
+          "readByAdmin": true
+        }
+      ]
+    },
+    {
+      "id": "6f04b813-da86-4f0c-a1d9-79c634aaf920",
+      "sessionId": "2eb91f2c-1d5c-46d6-8bec-af06d2919fc4",
+      "userId": "ea69f9db-f6d0-4391-9f9e-63e991b755fc",
+      "customerName": "Prasoon kc",
+      "customerEmail": "prgc_csit2080@lict.edu.np",
+      "createdAt": "2026-03-06T05:52:26.915Z",
+      "updatedAt": "2026-03-06T06:03:05.296Z",
+      "messages": [
+        {
+          "id": "80a2e547-8baf-4461-bbd4-b7283f0c3507",
+          "sender": "customer",
+          "text": "Hello",
+          "createdAt": "2026-03-06T05:55:53.269Z",
+          "readByAdmin": true
+        },
+        {
+          "id": "f19c9bdd-3b2a-43f5-8f6e-73012b93a639",
+          "sender": "admin",
+          "text": "Hi",
+          "createdAt": "2026-03-06T05:56:24.368Z",
+          "readByAdmin": true
+        },
+        {
+          "id": "1e4d0b8c-4bb8-45b5-9deb-1f860bb5d0c7",
+          "sender": "customer",
+          "text": "How are you",
+          "createdAt": "2026-03-06T06:02:44.631Z",
+          "readByAdmin": true
+        },
+        {
+          "id": "4764124a-62eb-4bb7-be35-57accdf04a7b",
+          "sender": "admin",
+          "text": "Good",
+          "createdAt": "2026-03-06T06:03:05.296Z",
+          "readByAdmin": true
+        }
+      ]
+    },
+    {
+      "id": "49e41d94-a759-4ce2-96ff-bba850f72af8",
+      "sessionId": "398b6625-5145-4aaf-94b9-506a39261bec",
+      "userId": "ea69f9db-f6d0-4391-9f9e-63e991b755fc",
+      "customerName": "Store Admin",
+      "customerEmail": "admin@mobilestore.com",
+      "createdAt": "2026-03-06T05:52:26.913Z",
+      "updatedAt": "2026-03-06T05:52:26.913Z",
+      "messages": []
+    }
+  ]
+}
