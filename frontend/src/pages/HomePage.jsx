@@ -1,12 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { getProducts } from "../api";
 import FeaturedCarousel from "../components/FeaturedCarousel";
 import CategoryLinks from "../components/CategoryLinks";
 import Promotions from "../components/Promotions";
+import ProductCard from "../components/ProductCard";
 
 function HomePage() {
   const [featured, setFeatured] = useState([]);
+  const [catalog, setCatalog] = useState([]);
+  const [selectedBrand, setSelectedBrand] = useState("");
 
   const serviceHighlights = [
     {
@@ -159,14 +162,95 @@ function HomePage() {
     },
   ];
 
+  const launchVideos = [
+    {
+      title: "New Smartphone Launch Preview",
+      category: "Smartphone",
+      src: "https://assets.mixkit.co/videos/preview/mixkit-woman-using-her-smartphone-outdoors-4605-large.mp4",
+      link: "https://assets.mixkit.co/videos/preview/mixkit-woman-using-her-smartphone-outdoors-4605-large.mp4",
+      description: "See the latest design, camera upgrades, and performance highlights from our new phone arrivals.",
+    },
+    {
+      title: "Smartwatch Series First Look",
+      category: "Smartwatch",
+      src: "https://assets.mixkit.co/videos/preview/mixkit-checking-time-on-a-smartwatch-32909-large.mp4",
+      link: "https://assets.mixkit.co/videos/preview/mixkit-checking-time-on-a-smartwatch-32909-large.mp4",
+      description: "Explore health tracking, battery life improvements, and new premium watch finishes.",
+    },
+    {
+      title: "Wireless Headset Release Spotlight",
+      category: "Headset",
+      src: "https://assets.mixkit.co/videos/preview/mixkit-man-listening-to-music-with-headphones-44540-large.mp4",
+      link: "https://assets.mixkit.co/videos/preview/mixkit-man-listening-to-music-with-headphones-44540-large.mp4",
+      description: "Watch ANC demos, sound profile updates, and comfort-focused features in the newest headsets.",
+    },
+  ];
+
   useEffect(() => {
     getProducts({ featured: "true" })
       .then((data) => setFeatured(data.slice(0, 4)))
       .catch(() => setFeatured([]));
   }, []);
 
+  useEffect(() => {
+    getProducts({ limit: 120, sort: "popular" })
+      .then((data) => setCatalog(data))
+      .catch(() => setCatalog([]));
+  }, []);
+
+  const availableProducts = useMemo(
+    () => catalog.filter((item) => item.stock === undefined || item.stock > 0),
+    [catalog]
+  );
+
+  const brandSummaries = useMemo(() => {
+    const grouped = availableProducts.reduce((acc, item) => {
+      const brandKey = item.brand || "Other";
+      if (!acc[brandKey]) {
+        acc[brandKey] = {
+          name: brandKey,
+          count: 0,
+          lowestPrice: item.price,
+        };
+      }
+
+      acc[brandKey].count += 1;
+      acc[brandKey].lowestPrice = Math.min(acc[brandKey].lowestPrice, item.price);
+      return acc;
+    }, {});
+
+    return Object.values(grouped).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  }, [availableProducts]);
+
+  useEffect(() => {
+    if (!brandSummaries.length) {
+      setSelectedBrand("");
+      return;
+    }
+
+    const isCurrentBrandValid = brandSummaries.some((item) => item.name === selectedBrand);
+    if (!selectedBrand || !isCurrentBrandValid) {
+      setSelectedBrand(brandSummaries[0].name);
+    }
+  }, [brandSummaries, selectedBrand]);
+
+  const selectedBrandItems = useMemo(() => {
+    if (!selectedBrand) return [];
+    return availableProducts
+      .filter((item) => item.brand === selectedBrand)
+      .sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
+      .slice(0, 8);
+  }, [availableProducts, selectedBrand]);
+
+  const brandSignature = (brand) => {
+    const tokens = String(brand || "").trim().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return "MS";
+    if (tokens.length === 1) return tokens[0].slice(0, 2).toUpperCase();
+    return `${tokens[0][0]}${tokens[1][0]}`.toUpperCase();
+  };
+
   return (
-    <div className="page-stack">
+    <div className="page-stack home-page">
       <section className="hero-banner home-hero-enhanced">
         <p className="hero-kicker">Nepal's Trusted Mobile Destination</p>
         <h1>Find Your Next Smartphone, Smarter</h1>
@@ -212,6 +296,37 @@ function HomePage() {
       <CategoryLinks />
       <Promotions />
 
+      <section className="home-launch-videos">
+        <div className="home-launch-videos-head row-between">
+          <div>
+            <h2>Latest Launch Videos</h2>
+            <p>
+              Watch quick previews of newly launched smartphones, watches, and headsets before you buy.
+            </p>
+          </div>
+          <Link to="/products">Shop New Launches</Link>
+        </div>
+
+        <div className="home-launch-videos-grid">
+          {launchVideos.map((video) => (
+            <article key={video.category}>
+              <span className="tag">{video.category}</span>
+              <h3>{video.title}</h3>
+              <p>{video.description}</p>
+              <div className="home-launch-video-frame">
+                <video controls preload="metadata" playsInline>
+                  <source src={video.src} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              <a href={video.link} target="_blank" rel="noreferrer">
+                Open Video Link
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section>
         <h2>Top Brands We Carry</h2>
         <div className="home-brand-strip">
@@ -219,6 +334,53 @@ function HomePage() {
             <article key={brand}>{brand}</article>
           ))}
         </div>
+      </section>
+
+      <section className="home-brand-catalog">
+        <div className="home-brand-catalog-head row-between">
+          <div>
+            <h2>Available Items by Brand</h2>
+            <p>
+              Pick a brand to see items currently in stock and ready for quick checkout.
+            </p>
+          </div>
+          <div className="home-brand-head-actions">
+            <Link to="/products">View Full Catalog</Link>
+            {selectedBrand ? (
+              <Link to={`/products?brand=${encodeURIComponent(selectedBrand)}`}>
+                View All {selectedBrand}
+              </Link>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="home-brand-tabs">
+          {brandSummaries.map((brand) => (
+            <button
+              key={brand.name}
+              type="button"
+              className={selectedBrand === brand.name ? "home-brand-tab active" : "home-brand-tab"}
+              onClick={() => setSelectedBrand(brand.name)}
+            >
+              <span className="home-brand-tab-logo" aria-hidden="true">
+                {brandSignature(brand.name)}
+              </span>
+              <strong>{brand.name}</strong>
+              <span>{brand.count} items</span>
+              <small>From NPR {brand.lowestPrice.toLocaleString()}</small>
+            </button>
+          ))}
+        </div>
+
+        {selectedBrandItems.length ? (
+          <div className="product-grid">
+            {selectedBrandItems.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <p className="muted">No available items found for this brand right now.</p>
+        )}
       </section>
 
       <section>

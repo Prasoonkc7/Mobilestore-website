@@ -30,6 +30,16 @@
       "address": "Devchuli-13",
       "role": "user",
       "createdAt": "2026-03-06T06:02:16.700Z"
+    },
+    {
+      "id": "25eaf9c7-b585-47d2-b530-2f24db538258",
+      "name": "Ko hoyo",
+      "email": "kohoyo327@gmail.com",
+      "passwordHash": "$2a$10$nhsolUNUu9PwJ7VMDiG/yuhlbnAOF.LZ3jjuHIl03LtQf/2hzrpaq",
+      "phone": "9762241346",
+      "address": "Devchuli-13",
+      "role": "user",
+      "createdAt": "2026-03-07T11:06:51.952Z"
     }
   ],
   "products": [
@@ -46,14 +56,17 @@
       "rating": 4,
       "featured": false,
       "specifications": {
+        "model": "N/A",
         "ram": "N/A",
         "storage": "N/A",
+        "camera": "N/A",
         "battery": "N/A",
         "display": "N/A",
         "processor": "N/A"
       },
       "createdAt": "2026-03-06T05:43:51.658Z",
-      "popularity": 0
+      "popularity": 0,
+      "accessoryType": ""
     },
     {
       "id": "m1",
@@ -170,10 +183,10 @@
     {
       "id": "m5",
       "category": "smartphone",
-      "brand": "OnePlus",
+      "brand": "MobileStore",
       "name": "OnePlus 12",
       "price": 114999,
-      "image": "https://images.unsplash.com/photo-1610792515966-1f2a8f5a8d0a?auto=format&fit=crop&w=900&q=80",
+      "image": "https://media.gadgetbytenepal.com/2024/01/OnePlus-12-White.jpg",
       "features": [
         "5G",
         "AMOLED",
@@ -190,7 +203,7 @@
         "camera": "50MP Main + Ultra Wide"
       },
       "description": "OnePlus OnePlus 12 with reliable performance and warranty support.",
-      "stock": 19,
+      "stock": 0,
       "rating": 4.5,
       "createdAt": "2026-03-02T05:35:38.780Z",
       "popularity": 76
@@ -336,10 +349,10 @@
     {
       "id": "a3",
       "category": "accessory",
-      "brand": "Anker",
+      "brand": "MobileStore",
       "name": "Anker 20000mAh Power Bank",
       "price": 7999,
-      "image": "https://images.unsplash.com/photo-1615526675055-4b0f5a5f0f65?auto=format&fit=crop&w=900&q=80",
+      "image": "https://brother-mart.com/cdn/shop/files/Buy_Anker_Prime_200W_fast_charging_power_bank_online.png?v=1755837241&width=1445",
       "features": [
         "Fast Charging",
         "USB-C PD"
@@ -355,7 +368,7 @@
         "camera": "N/A"
       },
       "description": "Anker Anker 20000mAh Power Bank with reliable performance and warranty support.",
-      "stock": 50,
+      "stock": 0,
       "rating": 4.2,
       "createdAt": "2026-02-24T05:35:38.780Z",
       "popularity": 70,
@@ -607,6 +620,106 @@
   ],
   "orders": [
     {
+      "id": "61760c52-8625-4a32-aed9-53ad91e5cef5",
+      "userId": "ea69f9db-f6d0-4391-9f9e-63e991b755fc",
+      "customer": {
+        "name": "Prasoon kc",
+        "phone": "9762241346",
+        "email": "prgc_csit2080@lict.edu.np",
+        "address": "Devchuli-13",
+        "city": "Daldale"
+      },
+      "paymentMethod": "cod",
+      "items": [
+        {
+          "productId": "a5",
+          "name": "JBL Clip 4 Portable Speaker",
+          "unitPrice": 8999,
+          "quantity": 1,
+          "subtotal": 8999
+        }
+      ],
+      "shippingCost": 150,
+      "total": 9149,
+      "status": "confirmed",
+      "createdAt": "2026-03-25T08:17:30.273Z"
+    },
+    {
+      "id": "0b59e384-02a5-40d6-a168-dc86ac65d42a",
+      "userId": "ea4af6b2-45e1-4b76-8240-92a27f5c38c2",
+      "customer": {
+        "name": "Prasoon kc",
+        "phone": "9762241346",
+        "email": "prgc_csit2080@lict.edu.np",
+        "address": "Devchuli-13",
+        "city": "Daldale"
+      },
+      "paymentMethod": "cod",
+      "items": [
+        {
+          "productId": "m2",
+          "name": "iPhone 15",
+          "unitPrice": 145000,
+          "quantity": 1,
+          "subtotal": 145000
+        }
+      ],
+      "shippingCost": 150,
+      "total": 145150,
+      "status": "confirmed",
+      "createdAt": "2026-03-25T07:31:38.680Z"
+    },
+    {
+      "id": "c8efd81c-a03f-43d4-be28-e264e102f0aa",
+      "userId": null,
+      "customer": {
+        "name": "Prasoon kc",
+        "phone": "9762241346",
+        "email": "prgc_csit2080@lict.edu.np",
+        "address": "Devchuli-13",
+        "city": "Daldale"
+      },
+      "paymentMethod": "esewa",
+      "items": [
+        {
+          "productId": "m1",
+          "name": "Samsung Galaxy S24",
+          "unitPrice": 129999,
+          "quantity": 1,
+          "subtotal": 129999
+        }
+      ],
+      "shippingCost": 150,
+      "total": 130149,
+      "status": "pending-payment",
+      "createdAt": "2026-03-17T04:42:01.980Z"
+    },
+    {
+      "id": "a9509944-fe32-4e69-9937-298a6d150983",
+      "userId": "ea69f9db-f6d0-4391-9f9e-63e991b755fc",
+      "customer": {
+        "name": "Prasoon kc",
+        "phone": "9762241346",
+        "email": "prgc_csit2080@lict.edu.np",
+        "address": "Devchuli-13",
+        "city": "Daldale"
+      },
+      "paymentMethod": "cod",
+      "items": [
+        {
+          "productId": "m1",
+          "name": "Samsung Galaxy S24",
+          "unitPrice": 129999,
+          "quantity": 3,
+          "subtotal": 389997
+        }
+      ],
+      "shippingCost": 0,
+      "total": 389997,
+      "status": "confirmed",
+      "createdAt": "2026-03-17T04:40:36.522Z"
+    },
+    {
       "id": "6acaee58-89c5-4ed3-af56-3148577e1e26",
       "userId": "ea69f9db-f6d0-4391-9f9e-63e991b755fc",
       "customer": {
@@ -691,7 +804,7 @@
       "customerName": "Prasoon kc",
       "customerEmail": "prgc_csit2080@lict.edu.np",
       "createdAt": "2026-03-06T05:52:26.915Z",
-      "updatedAt": "2026-03-06T06:03:05.296Z",
+      "updatedAt": "2026-03-06T12:15:54.286Z",
       "messages": [
         {
           "id": "80a2e547-8baf-4461-bbd4-b7283f0c3507",
@@ -719,6 +832,13 @@
           "sender": "admin",
           "text": "Good",
           "createdAt": "2026-03-06T06:03:05.296Z",
+          "readByAdmin": true
+        },
+        {
+          "id": "aa06a21e-2726-4db4-b3b9-a69d494a76ed",
+          "sender": "admin",
+          "text": "What do you want from us?",
+          "createdAt": "2026-03-06T12:15:54.286Z",
           "readByAdmin": true
         }
       ]

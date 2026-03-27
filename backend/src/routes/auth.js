@@ -3,7 +3,12 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { v4 as uuidv4 } from "uuid";
 import { db, saveDb } from "../data/store.js";
-import { authLimiter, loginLimiter, registerLimiter } from "../middleware/security.js";
+import {
+  adminLoginLimiter,
+  authLimiter,
+  loginLimiter,
+  registerLimiter
+} from "../middleware/security.js";
 
 const router = express.Router();
 
@@ -103,7 +108,7 @@ router.post("/login", loginLimiter, async (req, res) => {
   });
 });
 
-router.post("/admin/login", loginLimiter, async (req, res) => {
+router.post("/admin/login", adminLoginLimiter, async (req, res) => {
   const { username, password } = req.body;
 
   if (!username || !password) {

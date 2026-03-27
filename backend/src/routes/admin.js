@@ -7,6 +7,90 @@ const router = express.Router();
 
 router.use(requireAuth, requireAdmin);
 
+function normalizeSpecifications(input = {}) {
+  return {
+    model: input.model || "N/A",
+    ram: input.ram || "N/A",
+    storage: input.storage || "N/A",
+    camera: input.camera || "N/A",
+    battery: input.battery || "N/A",
+    display: input.display || "N/A",
+    processor: input.processor || "N/A"
+  };
+}
+
+function normalizeFeatures(input) {
+  if (!Array.isArray(input)) return [];
+  return input
+    .map((item) => String(item).trim())
+    .filter(Boolean)
+    .slice(0, 20);
+}
+
+function normalizeProductPayload(body, existingProduct = null) {
+  const nextName = body.name !== undefined ? String(body.name).trim() : existingProduct?.name;
+  const nextCategory = body.category !== undefined ? String(body.category).trim() : existingProduct?.category;
+  const nextPrice = body.price !== undefined ? Number(body.price) : Number(existingProduct?.price);
+  const nextStock = body.stock !== undefined ? Number(body.stock) : Number(existingProduct?.stock ?? 0);
+  const nextRating = body.rating !== undefined ? Number(body.rating) : Number(existingProduct?.rating ?? 4.2);
+
+  if (!nextName) return { error: "Name is required" };
+  if (!nextCategory) return { error: "Category is required" };
+  if (!Number.isFinite(nextPrice) || nextPrice < 0) return { error: "Valid non-negative price is required" };
+  if (!Number.isFinite(nextStock) || nextStock < 0) return { error: "Valid non-negative stock is required" };
+  if (!Number.isFinite(nextRating) || nextRating < 0 || nextRating > 5) {
+    return { error: "Rating must be between 0 and 5" };
+  }
+
+  const nextProduct = {
+    ...(existingProduct || {}),
+    name: nextName,
+    brand:
+      body.brand !== undefined
+        ? String(body.brand).trim() || "Generic"
+        : existingProduct?.brand || "Generic",
+    category: nextCategory,
+    price: nextPrice,
+    description:
+      body.description !== undefined
+        ? String(body.description).trim()
+        : existingProduct?.description || "",
+    stock: nextStock,
+    image:
+      body.image !== undefined
+        ? String(body.image).trim() || "https://via.placeholder.com/600x400?text=MobileStore"
+        : existingProduct?.image || "https://via.placeholder.com/600x400?text=MobileStore",
+    features:
+      body.features !== undefined
+        ? normalizeFeatures(body.features)
+        : normalizeFeatures(existingProduct?.features || []),
+    rating: Number(nextRating.toFixed(1)),
+    featured: body.featured !== undefined ? Boolean(body.featured) : Boolean(existingProduct?.featured),
+    accessoryType:
+      body.accessoryType !== undefined
+        ? String(body.accessoryType).trim()
+        : existingProduct?.accessoryType || "",
+    specifications:
+      body.specifications !== undefined
+        ? normalizeSpecifications(body.specifications)
+        : normalizeSpecifications(existingProduct?.specifications || {}),
+    popularity:
+      body.popularity !== undefined && Number.isFinite(Number(body.popularity))
+        ? Number(body.popularity)
+        : Number(existingProduct?.popularity || 0)
+  };
+
+  if (!nextProduct.description) {
+    nextProduct.description = `${nextProduct.brand} ${nextProduct.name} with reliable performance and warranty support.`;
+  }
+
+  if (nextProduct.category !== "accessory") {
+    nextProduct.accessoryType = "";
+  }
+
+  return { value: nextProduct };
+}
+
 router.get("/dashboard", (_req, res) => {
   const revenue = db.orders.reduce((sum, order) => sum + order.total, 0);
   const pendingOrders = db.orders.filter((order) => order.status !== "delivered").length;
@@ -25,33 +109,17 @@ router.get("/products", (_req, res) => {
 });
 
 router.post("/products", (req, res) => {
-  const { name, brand, category, price, description, stock, image, specifications } = req.body;
-  if (!name || !category || price === undefined || price === null || Number.isNaN(Number(price))) {
-    res.status(400).json({ message: "Name, category and valid price are required" });
+  const parsed = normalizeProductPayload(req.body);
+  if (parsed.error) {
+    res.status(400).json({ message: parsed.error });
     return;
   }
 
   const product = {
+    ...parsed.value,
     id: uuidv4(),
-    name,
-    brand: brand || "Generic",
-    category,
-    price: Number(price),
-    description: description || "",
-    stock: Number.isFinite(Number(stock)) ? Number(stock) : 0,
-    image: image || "https://via.placeholder.com/600x400?text=MobileStore",
-    features: req.body.features || [],
-    rating: Number(req.body.rating || 4.0),
-    featured: Boolean(req.body.featured),
-    specifications: specifications || {
-      ram: "N/A",
-      storage: "N/A",
-      battery: "N/A",
-      display: "N/A",
-      processor: "N/A"
-    },
     createdAt: new Date().toISOString(),
-    popularity: 0
+    popularity: parsed.value.popularity || 0
   };
 
   db.products.unshift(product);
@@ -66,10 +134,13 @@ router.put("/products/:id", (req, res) => {
     return;
   }
 
-  Object.assign(product, req.body, {
-    price: req.body.price !== undefined ? Number(req.body.price) : product.price,
-    stock: req.body.stock !== undefined ? Number(req.body.stock) : product.stock
-  });
+  const parsed = normalizeProductPayload(req.body, product);
+  if (parsed.error) {
+    res.status(400).json({ message: parsed.error });
+    return;
+  }
+
+  Object.assign(product, parsed.value);
 
   saveDb();
 

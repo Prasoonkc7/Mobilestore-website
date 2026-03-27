@@ -1,12 +1,16 @@
 import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 
+const loginPaths = new Set(["/api/auth/login", "/api/auth/admin/login"]);
+
 export const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 200,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { message: "Too many requests, please try again later." }
+  message: { message: "Too many requests, please try again later." },
+  // Let dedicated login limiters handle auth endpoints to reduce false lockouts.
+  skip: (req) => loginPaths.has(req.path)
 });
 
 export const authLimiter = rateLimit({
@@ -19,10 +23,22 @@ export const authLimiter = rateLimit({
 
 export const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 25,
+  max: 40,
   standardHeaders: true,
   legacyHeaders: false,
+  skipSuccessfulRequests: true,
   message: { message: "Too many login attempts, try again later." }
+});
+
+export const adminLoginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 50,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skipSuccessfulRequests: true,
+  // Separate admin attempts by username to avoid shared-IP lockouts.
+  keyGenerator: (req) => `${req.ip}-admin-${String(req.body?.username || "").trim().toLowerCase()}`,
+  message: { message: "Too many admin login attempts, try again later." }
 });
 
 export const registerLimiter = rateLimit({

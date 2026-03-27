@@ -15,10 +15,23 @@ import { useAuth } from "../context/AuthContext";
 
 const emptyProductForm = {
   name: "",
+  brand: "",
   image: "",
   price: "",
+  stock: "0",
+  rating: "4.2",
+  featured: false,
   description: "",
-  category: "smartphone"
+  category: "smartphone",
+  accessoryType: "",
+  featuresText: "",
+  model: "",
+  ram: "",
+  storage: "",
+  camera: "",
+  battery: "",
+  display: "",
+  processor: ""
 };
 
 function AdminDashboardPage() {
@@ -38,6 +51,7 @@ function AdminDashboardPage() {
   const [saving, setSaving] = useState(false);
   const [editingId, setEditingId] = useState("");
   const [form, setForm] = useState(emptyProductForm);
+  const [stockDrafts, setStockDrafts] = useState({});
   const [canPlayAudio, setCanPlayAudio] = useState(false);
   const previousUnreadCountRef = useRef(0);
   const baseTitleRef = useRef("");
@@ -53,6 +67,12 @@ function AdminDashboardPage() {
       setStats(dashboardData);
       setProducts(productData);
       setOrders(orderData);
+      setStockDrafts(
+        productData.reduce((acc, item) => {
+          acc[item.id] = String(item.stock ?? 0);
+          return acc;
+        }, {})
+      );
       setError("");
     } catch (loadError) {
       setError(loadError.message);
@@ -121,14 +141,32 @@ function AdminDashboardPage() {
     setSaving(true);
     setError("");
 
+    const parsedFeatures = form.featuresText
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+
     const payload = {
       name: form.name,
+      brand: form.brand,
       image: form.image,
       price: Number(form.price),
+      stock: Number(form.stock),
+      rating: Number(form.rating),
+      featured: Boolean(form.featured),
       description: form.description,
       category: form.category,
-      brand: "MobileStore",
-      stock: 0
+      accessoryType: form.category === "accessory" ? form.accessoryType : "",
+      features: parsedFeatures,
+      specifications: {
+        model: form.model,
+        ram: form.ram,
+        storage: form.storage,
+        camera: form.camera,
+        battery: form.battery,
+        display: form.display,
+        processor: form.processor
+      }
     };
 
     try {
@@ -153,12 +191,43 @@ function AdminDashboardPage() {
     setEditingId(product.id);
     setForm({
       name: product.name || "",
+      brand: product.brand || "",
       image: product.image || "",
       price: String(product.price ?? ""),
+      stock: String(product.stock ?? 0),
+      rating: String(product.rating ?? 4.2),
+      featured: Boolean(product.featured),
       description: product.description || "",
-      category: product.category || "smartphone"
+      category: product.category || "smartphone",
+      accessoryType: product.accessoryType || "",
+      featuresText: (product.features || []).join(", "),
+      model: product.specifications?.model || "",
+      ram: product.specifications?.ram || "",
+      storage: product.specifications?.storage || "",
+      camera: product.specifications?.camera || "",
+      battery: product.specifications?.battery || "",
+      display: product.specifications?.display || "",
+      processor: product.specifications?.processor || ""
     });
     setActiveView("add-product");
+  };
+
+  const onQuickStockSave = async (productId) => {
+    setError("");
+    const draftValue = stockDrafts[productId];
+    const nextStock = Number(draftValue);
+
+    if (!Number.isFinite(nextStock) || nextStock < 0) {
+      setError("Stock must be a valid non-negative number.");
+      return;
+    }
+
+    try {
+      await updateAdminProduct(productId, { stock: nextStock });
+      await loadData();
+    } catch (updateError) {
+      setError(updateError.message);
+    }
   };
 
   const onDeleteProduct = async (id) => {
@@ -312,10 +381,29 @@ function AdminDashboardPage() {
                     <p>
                       <strong>{product.name}</strong>
                     </p>
-                    <p className="muted">{product.category}</p>
+                    <p className="muted">
+                      {product.brand} | {product.category}
+                    </p>
                     <p>NPR {Number(product.price || 0).toLocaleString()}</p>
+                    <p>Stock: {Number(product.stock || 0)}</p>
                   </div>
-                  <div className="row-gap">
+                  <div className="row-gap admin-product-actions">
+                    <input
+                      className="admin-stock-input"
+                      type="number"
+                      min="0"
+                      value={stockDrafts[product.id] ?? "0"}
+                      onChange={(event) =>
+                        setStockDrafts({
+                          ...stockDrafts,
+                          [product.id]: event.target.value
+                        })
+                      }
+                      aria-label={`Stock for ${product.name}`}
+                    />
+                    <button type="button" onClick={() => onQuickStockSave(product.id)}>
+                      Update Stock
+                    </button>
                     <button type="button" onClick={() => onEditProduct(product)}>
                       Edit
                     </button>
@@ -341,6 +429,13 @@ function AdminDashboardPage() {
                 required
               />
               <input
+                type="text"
+                placeholder="Brand"
+                value={form.brand}
+                onChange={(event) => setForm({ ...form, brand: event.target.value })}
+                required
+              />
+              <input
                 type="url"
                 placeholder="Product image URL"
                 value={form.image}
@@ -355,6 +450,24 @@ function AdminDashboardPage() {
                 value={form.price}
                 onChange={(event) => setForm({ ...form, price: event.target.value })}
                 required
+              />
+              <input
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Stock"
+                value={form.stock}
+                onChange={(event) => setForm({ ...form, stock: event.target.value })}
+                required
+              />
+              <input
+                type="number"
+                min="0"
+                max="5"
+                step="0.1"
+                placeholder="Rating (0 to 5)"
+                value={form.rating}
+                onChange={(event) => setForm({ ...form, rating: event.target.value })}
               />
               <textarea
                 placeholder="Description"
@@ -371,6 +484,79 @@ function AdminDashboardPage() {
                 <option value="accessory">Accessory</option>
                 <option value="wearable">Wearable</option>
               </select>
+              {form.category === "accessory" && (
+                <select
+                  value={form.accessoryType}
+                  onChange={(event) => setForm({ ...form, accessoryType: event.target.value })}
+                >
+                  <option value="">Select Accessory Type</option>
+                  <option value="charger">Charger</option>
+                  <option value="earphones">Earphones</option>
+                  <option value="smartwatch">Smartwatch</option>
+                  <option value="phone-accessory">Phone Accessory</option>
+                </select>
+              )}
+              <input
+                type="text"
+                placeholder="Features (comma separated)"
+                value={form.featuresText}
+                onChange={(event) => setForm({ ...form, featuresText: event.target.value })}
+              />
+
+              <fieldset>
+                <legend>Specifications</legend>
+                <input
+                  type="text"
+                  placeholder="Model"
+                  value={form.model}
+                  onChange={(event) => setForm({ ...form, model: event.target.value })}
+                />
+                <input
+                  type="text"
+                  placeholder="RAM"
+                  value={form.ram}
+                  onChange={(event) => setForm({ ...form, ram: event.target.value })}
+                />
+                <input
+                  type="text"
+                  placeholder="Storage"
+                  value={form.storage}
+                  onChange={(event) => setForm({ ...form, storage: event.target.value })}
+                />
+                <input
+                  type="text"
+                  placeholder="Camera"
+                  value={form.camera}
+                  onChange={(event) => setForm({ ...form, camera: event.target.value })}
+                />
+                <input
+                  type="text"
+                  placeholder="Battery"
+                  value={form.battery}
+                  onChange={(event) => setForm({ ...form, battery: event.target.value })}
+                />
+                <input
+                  type="text"
+                  placeholder="Display"
+                  value={form.display}
+                  onChange={(event) => setForm({ ...form, display: event.target.value })}
+                />
+                <input
+                  type="text"
+                  placeholder="Processor"
+                  value={form.processor}
+                  onChange={(event) => setForm({ ...form, processor: event.target.value })}
+                />
+              </fieldset>
+
+              <label>
+                <input
+                  type="checkbox"
+                  checked={form.featured}
+                  onChange={(event) => setForm({ ...form, featured: event.target.checked })}
+                />{" "}
+                Mark as featured product
+              </label>
 
               <div className="row-gap">
                 <button type="submit" disabled={saving}>
